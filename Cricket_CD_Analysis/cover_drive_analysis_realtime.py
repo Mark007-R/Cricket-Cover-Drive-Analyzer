@@ -19,9 +19,9 @@ import argparse
 import numpy as np
 from collections import deque, defaultdict
 
-# Try to import optional pytube for YouTube downloading
+# Try to import optional pytubefix (maintained pytube fork) for YouTube downloading
 try:
-    from pytube import YouTube
+    from pytubefix import YouTube
     PYTUBE_AVAILABLE = True
 except Exception:
     PYTUBE_AVAILABLE = False
@@ -47,7 +47,7 @@ def ensure_out():
 
 def download_youtube(url, out_path="downloaded_input.mp4"):
     if not PYTUBE_AVAILABLE:
-        raise RuntimeError("pytube not installed. Install 'pytube' to enable YouTube downloading.")
+        raise RuntimeError("pytubefix not installed. Install 'pytubefix' to enable YouTube downloading.")
     yt = YouTube(url)
     # choose progressive stream (video+audio) with reasonable resolution
     stream = yt.streams.filter(progressive=True, file_extension='mp4').order_by('resolution').desc().first()
@@ -510,7 +510,7 @@ def main():
     local_path = src
     if src.startswith("http://") or src.startswith("https://"):
         if not PYTUBE_AVAILABLE:
-            print("You passed a URL but pytube is not installed. Please install pytube or provide a local file.")
+            print("You passed a URL but pytubefix is not installed. Please install pytubefix or provide a local file.")
             return
         print("Downloading YouTube video (this may take a moment)...")
         local_path = "downloaded_input.mp4"
