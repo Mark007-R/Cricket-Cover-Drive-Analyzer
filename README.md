@@ -21,7 +21,7 @@
 git clone https://github.com/Mark007-R/Cricket-Cover-Drive-Analyzer.git
 cd Cricket-Cover-Drive-Analyzer/Cricket_CD_Analysis
 python -m venv .venv
-# Windows: .venv\Scriptsctivate    macOS/Linux: source .venv/bin/activate
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
